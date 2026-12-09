@@ -10,10 +10,13 @@ import { startWithMobileDataPrompt } from '@/phone/startDownload';
 import { ProgressBar } from '@/ui/components';
 import { Button, ErrorText, Hint, SectionTitle } from '@/ui/kit';
 import { Screen } from '@/ui/Screen';
-import { palette } from '@/ui/theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 /** Settings → Phone model: support, download, delete, and the "Always use phone model" switch. */
 export default function PhoneModelScreen() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const router = useRouter();
   const db = useDb();
   const phone = usePhoneModel();
@@ -114,11 +117,11 @@ export default function PhoneModelScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   line: { fontSize: 16, color: palette.text, marginVertical: 6 },
   small: { fontSize: 13, color: palette.muted, marginVertical: 4, lineHeight: 18 },
   warn: { fontSize: 15, color: palette.warning, marginVertical: 10, lineHeight: 22 },
   ok: { fontSize: 15, color: palette.brandBright, marginVertical: 8 },
   label: { fontSize: 16, color: palette.text, fontWeight: '600' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
-});
+}));

@@ -4,7 +4,8 @@ import { TextInput } from '@/ui/TextInput';
 import { Text } from '@/ui/Text';
 import { MAX_SLOTS, addSlot, moveSlot, removeSlot, renameSlot, type Slot } from '@/core/slots';
 import { Button, ErrorText, Field, Hint } from '../kit';
-import { palette } from '../theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 function SlotRow({
   slot,
@@ -21,6 +22,8 @@ function SlotRow({
   onMove: (id: string, delta: -1 | 1) => void;
   onRemove: (id: string) => void;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const [text, setText] = useState(slot.name);
   const commit = () => {
     const error = onRename(slot.id, text);
@@ -105,7 +108,7 @@ export function SlotsEditor({ slots, onChange }: { slots: Slot[]; onChange: (nex
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
   input: {
     flex: 1,
@@ -121,4 +124,4 @@ const styles = StyleSheet.create({
   icon: { width: 38, height: 40, borderRadius: 10, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center' },
   iconText: { fontSize: 18, color: palette.text },
   off: { opacity: 0.3 },
-});
+}));

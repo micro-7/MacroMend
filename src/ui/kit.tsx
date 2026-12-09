@@ -4,7 +4,9 @@ import { TextInput } from '@/ui/TextInput';
 import { Text } from '@/ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Title } from './Title';
-import { fonts, palette, radius, space } from './theme';
+import { GradientFill } from './components';
+import { fonts, lightColors, radius, space } from './theme';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 export function Button({
   label,
@@ -18,6 +20,8 @@ export function Button({
   variant?: 'primary' | 'secondary' | 'danger' | 'light';
   disabled?: boolean;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   return (
     <Pressable
       accessibilityRole="button"
@@ -26,7 +30,8 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [styles.button, styles[variant], pressed && styles.pressed, disabled && styles.disabled]}
     >
-      <Text style={[styles.buttonText, variant === 'secondary' && { color: palette.brandBright }, variant === 'danger' && { color: palette.danger }, variant === 'light' && { color: palette.bg }]}>
+      {variant === 'primary' ? <GradientFill /> : null}
+      <Text style={[styles.buttonText, variant === 'secondary' && { color: palette.brandBright }, variant === 'danger' && { color: palette.danger }, variant === 'light' && { color: lightColors.text }]}>
         {label}
       </Text>
     </Pressable>
@@ -44,6 +49,7 @@ export function OptionRow({
   selected: boolean;
   onPress: () => void;
 }) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="radio"
@@ -66,6 +72,8 @@ export function Field({
   suffix,
   ...input
 }: { label: string; error?: string | null; suffix?: string } & TextInputProps) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   return (
     <View style={{ marginBottom: 14 }}>
       <Text style={styles.fieldLabel}>{label}</Text>
@@ -83,14 +91,17 @@ export function Field({
 }
 
 export function Hint({ children }: { children: ReactNode }) {
+  const styles = useStyles();
   return <Text style={styles.hint}>{children}</Text>;
 }
 
 export function ErrorText({ children }: { children: ReactNode }) {
+  const styles = useStyles();
   return <Text style={styles.error}>{children}</Text>;
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
+  const styles = useStyles();
   return <Text style={styles.sectionTitle}>{children}</Text>;
 }
 
@@ -116,6 +127,7 @@ export function StepScreen({
   scroll?: boolean;
   error?: string | null;
 }) {
+  const styles = useStyles();
   const body = (
     <>
       {step ? <Text style={styles.step}>{step}</Text> : null}
@@ -149,14 +161,14 @@ export function StepScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.bg },
   scroll: { padding: space.xl, paddingBottom: space.md },
   step: { color: palette.muted, fontFamily: fonts.medium, fontSize: 13, marginBottom: space.xs },
   title: { marginBottom: space.lg },
   footer: { padding: space.lg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: palette.border, gap: space.sm, backgroundColor: palette.bg },
   footerRow: { flexDirection: 'row', gap: space.md },
-  button: { paddingVertical: 14, paddingHorizontal: space.lg, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  button: { paddingVertical: 14, paddingHorizontal: space.lg, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   primary: { backgroundColor: palette.brand },
   secondary: { backgroundColor: palette.cardHigh },
   danger: { backgroundColor: palette.cardHigh },
@@ -198,9 +210,12 @@ const styles = StyleSheet.create({
   error: { color: palette.danger, fontFamily: fonts.body, fontSize: 13, marginTop: 4 },
   hint: { color: palette.muted, fontFamily: fonts.body, fontSize: 13, marginBottom: space.md, lineHeight: 19 },
   sectionTitle: { fontSize: 16, fontFamily: fonts.semibold, color: palette.text, marginTop: space.sm, marginBottom: space.sm },
-});
+}));
 
 export function Chip({ label, hint, selected, onPress }: { label: string; hint?: string; selected: boolean; onPress: () => void }) {
+  const styles = useStyles();
+  const chipStyles = useChipStyles();
+  const palette = useTheme().colors;
   return (
     <Pressable
       accessibilityRole="radio"
@@ -214,9 +229,9 @@ export function Chip({ label, hint, selected, onPress }: { label: string; hint?:
   );
 }
 
-const chipStyles = StyleSheet.create({
+const useChipStyles = makeStyles((palette) => StyleSheet.create({
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: radius.pill, backgroundColor: palette.card, borderWidth: 1, borderColor: palette.border },
   on: { backgroundColor: palette.brand, borderColor: palette.brand },
   text: { color: palette.text, fontFamily: fonts.medium, fontSize: 14 },
   hint: { color: palette.muted, fontFamily: fonts.body, fontSize: 11 },
-});
+}));

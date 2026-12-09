@@ -3,7 +3,8 @@ import { Text } from '@/ui/Text';
 import { formatKcal, formatProtein } from '@/core/portions';
 import type { Plan, PlanItem, PlanReason } from '@/core/rebalance';
 import { Button } from './kit';
-import { palette } from './theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 const MESSAGES: Record<PlanReason, string> = {
   kcal_reached: "You've reached today's calorie target, so there's nothing to fix.",
@@ -33,6 +34,7 @@ export function PlanView({
   onShuffle: () => void;
   onOpenStaples: () => void;
 }) {
+  const styles = useStyles();
   if (plan.reason && plan.reason !== 'too_few_kcal') {
     return (
       <View>
@@ -98,7 +100,7 @@ export function PlanView({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   message: { fontSize: 16, color: palette.text, lineHeight: 23, marginBottom: 16 },
   summary: { color: palette.muted, fontSize: 14, marginBottom: 12 },
   card: { backgroundColor: palette.card, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border },
@@ -114,4 +116,4 @@ const styles = StyleSheet.create({
   total: { fontSize: 16, fontWeight: '700', color: palette.text, marginTop: 4 },
   short: { color: palette.danger, fontSize: 14, marginTop: 4 },
   hint: { color: palette.muted, fontSize: 12, marginTop: 8 },
-});
+}));

@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import { palette } from '@/ui/theme';
+
 import type { Db } from './db';
 import { getProfile, needsOnboarding, type Profile } from './profile';
+import { useTheme } from '@/ui/ThemeContext';
 
 interface ProfileValue {
   profile: Profile | null;
@@ -15,6 +16,7 @@ interface ProfileValue {
 const ProfileContext = createContext<ProfileValue | null>(null);
 
 export function ProfileProvider({ db, children }: { db: Db; children: ReactNode }) {
+  const palette = useTheme().colors;
   const [state, setState] = useState<{ loaded: boolean; profile: Profile | null }>({ loaded: false, profile: null });
 
   const reload = useCallback(async () => {

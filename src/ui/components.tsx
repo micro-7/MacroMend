@@ -1,20 +1,44 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useId, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '@/ui/Text';
 import Animated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
-import { fonts, palette, radius, space } from './theme';
+import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
+import { LinearGradient as GradientView } from 'expo-linear-gradient';
+import { fonts, radius, space } from './theme';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const styles = useStyles();
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-/** The big green card with a question and one action. */
+/** The teal-to-green gradient, filling its parent. The parent must clip its corners (`overflow: 'hidden'`). */
+export function GradientFill() {
+  const palette = useTheme().colors;
+  return (
+    <GradientView
+      colors={[palette.gradientFrom, palette.gradientTo]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={StyleSheet.absoluteFill}
+      pointerEvents="none"
+    />
+  );
+}
+
+/** The big gradient card with a question and one action. */
 export function HeroCard({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.hero, style]}>{children}</View>;
+  const styles = useStyles();
+  return (
+    <View style={[styles.hero, style]}>
+      <GradientFill />
+      {children}
+    </View>
+  );
 }
 
 export function SectionHeader({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
+  const styles = useStyles();
   return (
     <View style={styles.sectionRow}>
       <Text accessibilityRole="header" style={styles.sectionTitle}>{title}</Text>
@@ -29,6 +53,7 @@ export function SectionHeader({ title, action, onAction }: { title: string; acti
 
 /** A short friendly message with what to do next, shown where a list is empty. */
 export function EmptyState({ message, children }: { message: string; children?: ReactNode }) {
+  const styles = useStyles();
   return (
     <View style={styles.empty}>
       <Text style={styles.emptyText}>{message}</Text>
@@ -43,6 +68,7 @@ export function clampFraction(value: number): number {
 }
 
 export function ProgressBar({ value, label }: { value: number; label?: string }) {
+  const styles = useStyles();
   const f = clampFraction(value);
   return (
     <View
@@ -66,17 +92,23 @@ export function ProgressRing({
   value,
   size = 96,
   stroke = 9,
-  color = palette.coral,
+  color,
+  gradient = false,
   label,
   children,
 }: {
   value: number;
   size?: number;
   stroke?: number;
+  /** A single colour for the fill; ignored when `gradient` is on. Defaults to the accent colour. */
   color?: string;
+  /** Fill with the teal-to-green gradient. */
+  gradient?: boolean;
   label?: string;
   children?: ReactNode;
 }) {
+  const palette = useTheme().colors;
+  const gradientId = `ring${useId().replace(/\W/g, '')}`;
   const f = clampFraction(value);
   const r = (size - stroke) / 2;
   const circumference = 2 * Math.PI * r;
@@ -94,12 +126,18 @@ export function ProgressRing({
       style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
     >
       <Svg width={size} height={size} style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Defs>
+          <LinearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={palette.gradientFrom} />
+            <Stop offset="1" stopColor={palette.gradientTo} />
+          </LinearGradient>
+        </Defs>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={palette.cardHigh} strokeWidth={stroke} fill="none" />
         <AnimatedCircle
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke={color}
+          stroke={gradient ? `url(#${gradientId})` : color ?? palette.accent}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={`${circumference} ${circumference}`}
@@ -114,9 +152,9 @@ export function ProgressRing({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   card: { backgroundColor: palette.card, borderRadius: radius.card, padding: space.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border },
-  hero: { backgroundColor: palette.brand, borderRadius: radius.hero, padding: space.xl },
+  hero: { backgroundColor: palette.brand, borderRadius: radius.hero, padding: space.xl, overflow: 'hidden' },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: space.lg, marginBottom: space.sm },
   sectionTitle: { fontFamily: fonts.semibold, fontSize: 17, color: palette.text },
   sectionAction: { fontFamily: fonts.medium, fontSize: 13, color: palette.muted },
@@ -124,4 +162,4 @@ const styles = StyleSheet.create({
   emptyText: { fontFamily: fonts.body, fontSize: 14, color: palette.muted, lineHeight: 20 },
   barTrack: { height: 8, borderRadius: 4, backgroundColor: palette.cardHigh, overflow: 'hidden' },
   barFill: { height: 8, borderRadius: 4, backgroundColor: palette.brandBright },
-});
+}));

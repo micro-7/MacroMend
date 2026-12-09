@@ -6,7 +6,8 @@ import { useDb } from '@/db/DbContext';
 import type { FoodRow } from '@/db/foods';
 import { listSavedFoods } from '@/db/userFoods';
 import { Hint, StepScreen } from '@/ui/kit';
-import { palette } from '@/ui/theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 const SOURCE_TEXT: Record<FoodRow['source'], string> = {
   'built-in': 'Built in',
@@ -17,6 +18,8 @@ const SOURCE_TEXT: Record<FoodRow['source'], string> = {
 };
 
 export default function MyFoodsScreen() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const router = useRouter();
   const db = useDb();
   const [foods, setFoods] = useState<FoodRow[]>([]);
@@ -63,11 +66,11 @@ export default function MyFoodsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   empty: { color: palette.muted, fontSize: 15, marginVertical: 12, lineHeight: 22 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: palette.border },
   name: { fontSize: 16, color: palette.text, fontWeight: '600' },
   sub: { fontSize: 13, color: palette.muted, marginTop: 2 },
   source: { fontSize: 12, color: palette.brandBright, marginTop: 2, fontWeight: '600' },
   chev: { fontSize: 22, color: palette.muted },
-});
+}));

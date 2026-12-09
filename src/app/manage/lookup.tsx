@@ -8,9 +8,12 @@ import { isOnlineLookupEnabled, setOnlineLookupEnabled } from '@/db/settings';
 import { USDA_KEY_ID } from '@/lookup/services';
 import { Button, Field, Hint, SectionTitle } from '@/ui/kit';
 import { ATTRIBUTION } from '@/ui/OnlineFoodFlow';
-import { palette } from '@/ui/theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 export default function LookupSettings() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const db = useDb();
   const [enabled, setEnabled] = useState(true);
   const [savedKey, setSavedKey] = useState<string | null>(null);
@@ -93,11 +96,11 @@ export default function LookupSettings() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.bg },
   scroll: { padding: 20, paddingBottom: 40 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   label: { fontSize: 17, fontWeight: '600', color: palette.text },
   link: { color: palette.brandBright, fontSize: 14, marginBottom: 10, textDecorationLine: 'underline' },
   note: { color: palette.brandBright, marginTop: 10 },
-});
+}));

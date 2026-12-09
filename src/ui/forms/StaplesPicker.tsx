@@ -11,9 +11,12 @@ import { getFoodsByIds, type FoodRow } from '@/db/foods';
 import { searchFoods } from '@/db/staples';
 import type { StapleDraft } from '@/onboarding/buildProfile';
 import { Hint, SectionTitle } from '../kit';
-import { palette } from '../theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 function QtyRow({ item, onQty, onRemove }: { item: StapleDraft; onQty: (qty: string) => void; onRemove: () => void }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const n = item.qty.trim() === '' ? NaN : Number(item.qty);
   const error = validateUsualQty(n, item.food.unit);
   return (
@@ -46,6 +49,8 @@ export function StaplesPicker({
   selected: StapleDraft[];
   onChange: (next: StapleDraft[]) => void;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const db = useDb();
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -175,7 +180,7 @@ export function StaplesPicker({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   warn: { backgroundColor: palette.card, borderWidth: 1, borderColor: palette.warning, color: palette.warning, padding: 10, borderRadius: 10, fontSize: 13, lineHeight: 18, marginBottom: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 18, backgroundColor: palette.card, borderWidth: 1, borderColor: palette.border },
@@ -195,4 +200,4 @@ const styles = StyleSheet.create({
   tick: { color: palette.onBrand, fontSize: 14, fontWeight: '700' },
   foodName: { fontSize: 16, color: palette.text },
   sub: { fontSize: 12, color: palette.muted, marginTop: 2 },
-});
+}));

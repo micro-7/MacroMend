@@ -5,7 +5,8 @@ import { previewEntry } from '@/core/entryDraft';
 import { unitHint, unitsFor } from '@/core/portions';
 import type { Slot } from '@/core/slots';
 import { Button, Chip, Field } from './kit';
-import { palette } from './theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 export function ConfirmList({
   items,
@@ -27,6 +28,7 @@ export function ConfirmList({
   onSearchOnline: (key: string) => void;
   onSwitchFood: (key: string, foodId: string) => void;
 }) {
+  const styles = useStyles();
   return (
     <View>
       {items.map((item) => {
@@ -108,7 +110,7 @@ export function ConfirmList({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   card: { backgroundColor: palette.card, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border },
   cardWarn: { borderWidth: 1, borderColor: palette.danger },
   name: { fontSize: 18, fontWeight: '700', color: palette.text },
@@ -119,4 +121,4 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
   preview: { fontSize: 16, fontWeight: '700', color: palette.text, marginTop: 12 },
   actions: { flexDirection: 'row', gap: 8, marginTop: 10 },
-});
+}));

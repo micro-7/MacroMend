@@ -8,10 +8,12 @@ import { getFoodById, type FoodRow } from '@/db/foods';
 import { createFood, deleteFood, isEditableFood, updateFood } from '@/db/userFoods';
 import { EMPTY_FOOD_FORM, fromFood } from '@/lookup/foodForm';
 import { FoodForm } from '@/ui/forms/FoodForm';
-import { palette } from '@/ui/theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 /** Edit or delete a saved food (opened with `id`), or add one of your own (no `id`). */
 export default function FoodScreen() {
+  const styles = useStyles();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const router = useRouter();
   const db = useDb();
@@ -81,8 +83,8 @@ export default function FoodScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.bg },
   scroll: { padding: 20, paddingBottom: 40 },
   msg: { padding: 20, color: palette.muted, fontSize: 16 },
-});
+}));

@@ -13,10 +13,13 @@ import { deleteLog, getLog, logFood, updateLog } from '@/db/logs';
 import { useProfile } from '@/db/ProfileContext';
 import { logHaptic } from '@/ui/haptics';
 import { Button, Chip, Field, SectionTitle, StepScreen } from '@/ui/kit';
-import { palette } from '@/ui/theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 /** Log a food (opened with foodId) or edit/delete an existing entry (opened with logId). */
 export default function EntryScreen() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const { foodId, logId } = useLocalSearchParams<{ foodId?: string; logId?: string }>();
   const router = useRouter();
   const db = useDb();
@@ -161,9 +164,9 @@ export default function EntryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   preview: { backgroundColor: palette.card, borderRadius: 16, padding: 16, marginTop: 20, borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border },
   previewLabel: { color: palette.muted, fontSize: 13 },
   previewText: { fontSize: 18, fontWeight: '700', color: palette.text, marginTop: 4 },
-});
+}));

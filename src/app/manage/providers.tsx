@@ -3,19 +3,23 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/ui/Text';
 import { Hint, StepScreen } from '@/ui/kit';
-import { palette } from '@/ui/theme';
+
 import { useDb } from '@/db/DbContext';
 import { listProviders, moveProvider, providerStatus, type ProviderRow, type ProviderStatus } from '@/db/providers';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
+import type { Colors } from '@/ui/theme';
 
-const STATUS_TEXT: Record<ProviderStatus, { label: string; color: string }> = {
-  ok: { label: 'Ready', color: palette.brandBright },
-  disabled: { label: 'Off', color: palette.muted },
-  rate_limited: { label: 'Rate limited, back shortly', color: palette.warning },
-  out_of_quota: { label: 'Out of quota today', color: palette.warning },
-  key_rejected: { label: 'Key rejected', color: palette.danger },
-};
+const statusTextFor = (c: Colors): Record<ProviderStatus, { label: string; color: string }> => ({
+  ok: { label: 'Ready', color: c.brandBright },
+  disabled: { label: 'Off', color: c.muted },
+  rate_limited: { label: 'Rate limited, back shortly', color: c.warning },
+  out_of_quota: { label: 'Out of quota today', color: c.warning },
+  key_rejected: { label: 'Key rejected', color: c.danger },
+});
 
 export default function ProvidersScreen() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const router = useRouter();
   const db = useDb();
   const [rows, setRows] = useState<ProviderRow[]>([]);
@@ -37,7 +41,7 @@ export default function ProvidersScreen() {
       </Hint>
       {rows.length === 0 ? <Text style={styles.empty}>No providers yet. Add one to type &quot;2 roti and dal&quot; instead of searching.</Text> : null}
       {rows.map((p, i) => {
-        const s = STATUS_TEXT[providerStatus(p)];
+        const s = statusTextFor(palette)[providerStatus(p)];
         return (
           <View key={p.id} style={styles.row}>
             <Pressable
@@ -63,7 +67,7 @@ export default function ProvidersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   empty: { color: palette.muted, fontSize: 15, marginVertical: 12, lineHeight: 22 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: palette.border },
   name: { fontSize: 16, color: palette.text, fontWeight: '600' },
@@ -72,4 +76,4 @@ const styles = StyleSheet.create({
   icon: { width: 38, height: 40, borderRadius: 10, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center' },
   iconText: { fontSize: 18, color: palette.text },
   off: { opacity: 0.3 },
-});
+}));

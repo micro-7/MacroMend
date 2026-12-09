@@ -4,7 +4,8 @@ import { Text } from '@/ui/Text';
 import { formatKcal, formatProtein } from '@/core/portions';
 import { mealProgress, type DaySummary } from '@/core/summary';
 import { Card, ProgressRing } from './components';
-import { fonts, palette, space } from './theme';
+import { fonts, space } from './theme';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 type Icon = keyof typeof Feather.glyphMap;
 
@@ -12,6 +13,7 @@ function RingCard({
   label,
   fraction,
   color,
+  gradient,
   icon,
   number,
   unit,
@@ -19,13 +21,16 @@ function RingCard({
   label: string;
   fraction: number;
   color: string;
+  /** Fill the ring with the teal-to-green gradient instead of `color`. */
+  gradient?: boolean;
   icon: Icon;
   number: string;
   unit: string;
 }) {
+  const styles = useStyles();
   return (
     <Card style={styles.ringCard}>
-      <ProgressRing value={fraction} size={72} stroke={8} color={color} label={label}>
+      <ProgressRing value={fraction} size={72} stroke={8} color={color} gradient={gradient} label={label}>
         <Feather name={icon} size={22} color={color} />
       </ProgressRing>
       <Text style={styles.number} accessibilityLabel={`${number} ${unit}`}>{number}</Text>
@@ -45,6 +50,8 @@ export function WhatsLeftCard({
   >;
   targets: { kcal: number; proteinG: number };
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const over = summary.kcalOverBy > 0;
   const meals = mealProgress(summary.groups);
   return (
@@ -53,7 +60,8 @@ export function WhatsLeftCard({
         <RingCard
           label="Calories eaten"
           fraction={targets.kcal > 0 ? summary.eatenKcal / targets.kcal : 0}
-          color={over ? palette.warning : palette.coral}
+          color={over ? palette.warning : palette.accent}
+          gradient={!over}
           icon="zap"
           number={formatKcal(summary.remainingKcal)}
           unit="kcal left"
@@ -84,7 +92,7 @@ export function WhatsLeftCard({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   row: { flexDirection: 'row', gap: space.sm },
   ringCard: { flex: 1, alignItems: 'center', paddingHorizontal: space.sm, paddingVertical: space.md, gap: 2 },
   number: { fontFamily: fonts.bold, fontSize: 20, color: palette.text, marginTop: space.sm, fontVariant: ['tabular-nums'] },
@@ -92,4 +100,4 @@ const styles = StyleSheet.create({
   eaten: { fontFamily: fonts.body, fontSize: 13, color: palette.muted, marginTop: space.md },
   warn: { fontFamily: fonts.semibold, fontSize: 14, color: palette.warning, marginTop: space.xs },
   good: { fontFamily: fonts.semibold, fontSize: 14, color: palette.brandBright, marginTop: space.xs },
-});
+}));

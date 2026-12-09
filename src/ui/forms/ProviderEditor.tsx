@@ -11,7 +11,8 @@ import {
 import { useDb } from '@/db/DbContext';
 import { updateProvider, type ProviderRow } from '@/db/providers';
 import { Button, Chip, Field, Hint, SectionTitle } from '../kit';
-import { palette } from '../theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 /**
  * Add a provider (pick a service, paste a key) or edit one (model, key, on/off, delete).
@@ -32,6 +33,8 @@ export function ProviderEditor({
   keys?: KeyStore;
   callOptions?: CallOptions;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const db = useDb();
   const editing = !!provider;
   const [values, setValues] = useState<ProviderFormValues>(
@@ -158,9 +161,9 @@ export function ProviderEditor({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   link: { color: palette.brandBright, fontSize: 14, marginBottom: 8, textDecorationLine: 'underline' },
   switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10 },
   result: { color: palette.danger, fontSize: 14, marginTop: 10, lineHeight: 20 },
-});
+}));

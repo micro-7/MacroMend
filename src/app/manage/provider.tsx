@@ -6,10 +6,12 @@ import { secureKeyStore } from '@/ai/keyStore';
 import { useDb } from '@/db/DbContext';
 import { getProvider, type ProviderRow } from '@/db/providers';
 import { ProviderEditor } from '@/ui/forms/ProviderEditor';
-import { palette } from '@/ui/theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 /** Add a provider, or edit the one named by the `id` route parameter. */
 export default function ProviderScreen() {
+  const styles = useStyles();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const router = useRouter();
   const db = useDb();
@@ -40,7 +42,7 @@ export default function ProviderScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.bg },
   scroll: { padding: 20, paddingBottom: 40 },
-});
+}));

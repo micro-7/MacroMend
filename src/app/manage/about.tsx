@@ -13,7 +13,8 @@ import { wipeAllData } from '@/db/wipe';
 import { usePhoneModelOptional } from '@/phone/PhoneModelContext';
 import { Button, Hint, SectionTitle } from '@/ui/kit';
 import { Screen } from '@/ui/Screen';
-import { palette } from '@/ui/theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 export function buildNumber(): string {
   const extra = Constants.expoConfig?.extra as { buildNumber?: number } | undefined;
@@ -21,6 +22,7 @@ export function buildNumber(): string {
 }
 
 export default function AboutScreen() {
+  const styles = useStyles();
   const db = useDb();
   const { reload } = useProfile();
   const { clear } = useParseSession();
@@ -98,11 +100,11 @@ export default function AboutScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   name: { fontSize: 22, fontWeight: '700', color: palette.text },
   line: { fontSize: 16, color: palette.muted, marginBottom: 8 },
   point: { fontSize: 15, color: palette.text, lineHeight: 22, marginBottom: 6 },
   sourceName: { fontSize: 16, color: palette.text, fontWeight: '600' },
   small: { fontSize: 13, color: palette.muted, marginTop: 2, lineHeight: 18 },
   error: { color: palette.danger, marginTop: 8 },
-});
+}));

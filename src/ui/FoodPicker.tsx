@@ -7,7 +7,8 @@ import { useDb } from '@/db/DbContext';
 import type { FoodRow } from '@/db/foods';
 import { searchFoods } from '@/db/staples';
 import { Button } from './kit';
-import { palette } from './theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 /** Search every food and pick one. Used when the AI's food was not found, or the user wants a different one. */
 export function FoodPicker({
@@ -21,6 +22,8 @@ export function FoodPicker({
   onPick: (food: FoodRow) => void;
   onClose: () => void;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const db = useDb();
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState<FoodRow[]>([]);
@@ -80,7 +83,7 @@ export function FoodPicker({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.bg },
   head: { padding: 16 },
   search: { borderWidth: 1, borderColor: palette.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, color: palette.text, backgroundColor: palette.card },
@@ -89,4 +92,4 @@ const styles = StyleSheet.create({
   sub: { fontSize: 12, color: palette.muted, marginTop: 2 },
   empty: { color: palette.muted, padding: 16 },
   foot: { padding: 16 },
-});
+}));

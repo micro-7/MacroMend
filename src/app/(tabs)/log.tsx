@@ -22,9 +22,12 @@ import { OnlineFoodFlow } from '@/ui/OnlineFoodFlow';
 import { usePhoneModelOptional } from '@/phone/PhoneModelContext';
 import { useLookupServices } from '@/lookup/useLookupServices';
 import { Screen } from '@/ui/Screen';
-import { palette, radius } from '@/ui/theme';
+import { radius } from '@/ui/theme';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 export default function LogScreen() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const router = useRouter();
   const db = useDb();
   const { profile } = useProfile();
@@ -172,7 +175,7 @@ export default function LogScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   search: {
     borderWidth: 1,
     borderColor: palette.border,
@@ -191,4 +194,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', backgroundColor: palette.card, borderRadius: radius.card, padding: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border },
   name: { fontSize: 16, color: palette.text },
   sub: { fontSize: 12, color: palette.muted, marginTop: 2 },
-});
+}));

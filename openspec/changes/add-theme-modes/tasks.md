@@ -10,7 +10,7 @@
 
 ## 2. Shared components
 
-- [ ] 2.1 Move `kit.tsx`, `components.tsx`, `Screen`, `Text`, `TextInput`, `ProgressRing` (SVG gradient), `ProgressBar`, `FloatingTabBar` (gradient active circle) and header options onto `useTheme()` / `makeStyles()`; add the gradient to primary buttons and the hero card; verify existing component tests pass and new tests check both themes' colours
+- [x] 2.1 Move `kit.tsx`, `components.tsx`, `Screen`, `Text`, `TextInput`, `ProgressRing` (SVG gradient), `ProgressBar`, `FloatingTabBar` (gradient active circle) and header options onto `useTheme()` / `makeStyles()`; add the gradient to primary buttons and the hero card; verify existing component tests pass and new tests check both themes' colours
 
 ## 3. Screens
 

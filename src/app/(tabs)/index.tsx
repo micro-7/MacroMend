@@ -11,13 +11,16 @@ import { Card, EmptyState, HeroCard } from '@/ui/components';
 import { Button } from '@/ui/kit';
 import { Screen } from '@/ui/Screen';
 import { slotIcon } from '@/ui/slotIcon';
-import { fonts, palette, space } from '@/ui/theme';
+import { fonts, space } from '@/ui/theme';
 import { Title } from '@/ui/Title';
 import { WhatsLeftCard } from '@/ui/WhatsLeftCard';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 const qtyText = (qty: number) => String(Math.round(qty * 100) / 100);
 
 export default function TodayScreen() {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const router = useRouter();
   const { profile } = useProfile();
   const { logs } = useDay();
@@ -84,7 +87,7 @@ export default function TodayScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   // Extra bottom space so the floating tab bar never covers the last card.
   content: { paddingBottom: 120, gap: space.md },
   hero: { gap: space.sm },
@@ -98,4 +101,4 @@ const styles = StyleSheet.create({
   entry: { flexDirection: 'row', alignItems: 'center', paddingVertical: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: palette.border },
   entryName: { fontFamily: fonts.medium, fontSize: 16, color: palette.text },
   entrySub: { fontFamily: fonts.body, fontSize: 13, color: palette.muted, marginTop: 2 },
-});
+}));

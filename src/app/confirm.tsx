@@ -16,7 +16,8 @@ import { FoodPicker } from '@/ui/FoodPicker';
 import { Hint, StepScreen } from '@/ui/kit';
 import { OnlineFoodFlow } from '@/ui/OnlineFoodFlow';
 import { useLookupServices } from '@/lookup/useLookupServices';
-import { palette } from '@/ui/theme';
+
+import { useTheme } from '@/ui/ThemeContext';
 
 const toConfirmFood = (f: FoodRow): ConfirmFood => ({
   id: f.id, name: f.name, unit: f.unit, gramsPerUnit: f.gramsPerUnit, kcalPer100g: f.kcalPer100g, proteinPer100g: f.proteinPer100g,
@@ -24,6 +25,7 @@ const toConfirmFood = (f: FoodRow): ConfirmFood => ({
 
 /** Check what the AI understood, fix anything, then log it. Nothing is saved before "Log". */
 export default function ConfirmScreen() {
+  const palette = useTheme().colors;
   const router = useRouter();
   const db = useDb();
   const day = useDay();

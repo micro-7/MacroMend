@@ -4,7 +4,8 @@ import { Text } from '@/ui/Text';
 import type { FoodCategory } from '@/core/diet';
 import { validateFoodForm, type FoodFormErrors, type FoodFormParsed, type FoodFormValues } from '@/lookup/foodForm';
 import { Button, Chip, ErrorText, Field, Hint } from '../kit';
-import { palette } from '../theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 const CATEGORIES: { id: FoodCategory; label: string }[] = [
   { id: 'veg', label: 'Vegetarian' },
@@ -36,6 +37,8 @@ export function FoodForm({
   onCancel?: () => void;
   onDelete?: () => void;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const [v, setV] = useState<FoodFormValues>(initial);
   const [errors, setErrors] = useState<FoodFormErrors>({});
   const [checked, setChecked] = useState(false);
@@ -97,10 +100,10 @@ export function FoodForm({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   banner: { backgroundColor: palette.card, borderWidth: 1, borderColor: palette.warning, color: palette.warning, padding: 10, borderRadius: 10, fontSize: 14, lineHeight: 20, marginBottom: 14, fontWeight: '600' },
   label: { fontSize: 14, color: palette.muted, marginBottom: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 },
   switchText: { fontSize: 16, color: palette.text },
-});
+}));

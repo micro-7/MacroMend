@@ -13,10 +13,12 @@ import { buildProfile, buildStaples } from '@/onboarding/buildProfile';
 import { useOnboardingDraft } from '@/onboarding/OnboardingDraft';
 import { ProviderEditor } from '@/ui/forms/ProviderEditor';
 import { Button, Hint, StepScreen } from '@/ui/kit';
-import { palette } from '@/ui/theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 /** Optional last step: add a free AI key to log by typing. Skipping still finishes setup. */
 export default function AiStep() {
+  const styles = useStyles();
   const router = useRouter();
   const db = useDb();
   const { reload } = useProfile();
@@ -117,10 +119,10 @@ export default function AiStep() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   row: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: palette.border },
   name: { fontSize: 16, color: palette.text, fontWeight: '600' },
   model: { fontSize: 13, color: palette.muted },
   phoneBox: { paddingVertical: 12, marginBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: palette.border },
   note: { fontSize: 13, color: palette.danger, marginTop: 6 },
-});
+}));

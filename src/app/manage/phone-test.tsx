@@ -11,10 +11,12 @@ import { usePhoneModel } from '@/phone/PhoneModelContext';
 import { Card, ProgressBar } from '@/ui/components';
 import { Button, Hint, SectionTitle } from '@/ui/kit';
 import { Screen } from '@/ui/Screen';
-import { palette } from '@/ui/theme';
+
+import { makeStyles } from '@/ui/ThemeContext';
 
 /** Runs the built-in sentences through the phone model and shows the score and every miss. */
 export default function PhoneTestScreen() {
+  const styles = useStyles();
   const db = useDb();
   const phone = usePhoneModel();
   const [running, setRunning] = useState(false);
@@ -91,7 +93,7 @@ export default function PhoneTestScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   line: { fontSize: 16, color: palette.text, marginVertical: 6 },
   warn: { fontSize: 15, color: palette.warning, marginVertical: 10 },
   scoreCard: { marginVertical: 12, gap: 10 },
@@ -99,4 +101,4 @@ const styles = StyleSheet.create({
   miss: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: palette.border },
   text: { fontSize: 15, color: palette.text, fontWeight: '600' },
   small: { fontSize: 13, color: palette.muted, marginTop: 2 },
-});
+}));

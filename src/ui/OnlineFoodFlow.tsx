@@ -13,7 +13,8 @@ import type { LookupServices } from '@/lookup/services';
 import type { LookupResult } from '@/lookup/types';
 import { FoodForm } from './forms/FoodForm';
 import { Button, Chip, Hint } from './kit';
-import { palette } from './theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 type Step =
   | { name: 'results' }
@@ -48,6 +49,8 @@ export function OnlineFoodFlow({
   onSaved: (food: FoodRow) => void;
   onClose: () => void;
 }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const db = useDb();
   const [step, setStep] = useState<Step>({ name: 'results' });
   const [search, setSearch] = useState<OnlineSearchResult | 'loading'>('loading');
@@ -243,7 +246,7 @@ export function OnlineFoodFlow({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.bg },
   pad: { padding: 16 },
   center: { alignItems: 'center', justifyContent: 'center', padding: 32, gap: 12 },
@@ -258,4 +261,4 @@ const styles = StyleSheet.create({
   source: { fontSize: 12, color: palette.brandBright, marginTop: 4, fontWeight: '600' },
   attribution: { fontSize: 11, color: palette.muted, paddingHorizontal: 16, paddingBottom: 6 },
   foot: { padding: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: palette.border },
-});
+}));

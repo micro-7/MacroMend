@@ -16,11 +16,14 @@ import Feather from '@expo/vector-icons/Feather';
 import { Card } from '@/ui/components';
 import { Screen } from '@/ui/Screen';
 import { SectionTitle } from '@/ui/kit';
-import { palette } from '@/ui/theme';
+
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 type IconName = keyof typeof Feather.glyphMap;
 
 function Row({ label, value, icon, onPress }: { label: string; value?: string; icon: IconName; onPress?: () => void }) {
+  const styles = useStyles();
+  const palette = useTheme().colors;
   const content = (
     <View style={styles.row}>
       <View style={styles.iconWrap}>
@@ -41,6 +44,7 @@ function Row({ label, value, icon, onPress }: { label: string; value?: string; i
 }
 
 export default function SettingsScreen() {
+  const styles = useStyles();
   const db = useDb();
   const router = useRouter();
   const { profile } = useProfile();
@@ -114,10 +118,10 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((palette) => StyleSheet.create({
   group: { paddingVertical: 4, paddingHorizontal: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   iconWrap: { width: 32, height: 32, borderRadius: 16, backgroundColor: palette.cardHigh, alignItems: 'center', justifyContent: 'center' },
   label: { flex: 1, fontSize: 16, color: palette.text },
   value: { fontSize: 15, color: palette.muted },
-});
+}));
