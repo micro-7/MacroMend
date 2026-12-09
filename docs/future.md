@@ -41,3 +41,15 @@ The reference design has a small friendly illustration on the green "Not sure wh
 ## Exercises and workouts (owner's idea, to discuss)
 
 A new feature that shows exercises, covering both gym workouts and home workouts (no equipment). Added on 26 November 2026 at the owner's request. Nothing is decided yet: scope, how it fits with the diet side, and whether workouts are only shown or also logged will be discussed first, then written up as an OpenSpec proposal.
+
+### Ideas from FitFreak (reference only, looked at on 9 December 2026)
+
+The owner shared https://fitfreak-one.vercel.app/ as a reference. Only its public pages were seen (the app itself needs an account). It is a Next.js web app with a server and logins, so not everything fits MacroMend. No public code licence was found: use it for ideas only, never copy its code, text, images or logo.
+
+What it offers: adaptive workout plans (goal, schedule, equipment, injuries, "swap any exercise in a tap"), a library of 108 exercises, an AI coach that answers from the user's logs, macro targets and meal plans, analytics (sets per muscle, strength curves, adherence, muscle balance), safe goals (two-week milestones, a calorie floor, "see a professional"), and streaks, XP, levels, 16 badges and personal-record celebrations. Its UI: light mint/teal theme, white rounded cards, teal-to-blue gradient buttons, big bold headlines, concentric activity rings ("86% on track") with floating cards for the streak, a coach tip and a strength chart, and numbered "how it works" steps.
+
+How the ideas fit MacroMend (offline, no login, no server):
+- **Fits well:** a bundled exercise library covering gym and home (no equipment) workouts; simple workout plans by goal and equipment with a Swap button (like Fix my day); logging sets and reps; a workout streak; personal-record celebrations.
+- **Fits with care:** strength charts and sets per muscle (calculated on the phone); badges and XP (keep them light).
+- **Does not fit as-is:** an always-on AI coach reading all the user's data on a server. A limited version could use the user's own AI key or the phone model, and must follow the core rule that AI only reads text and never invents the numbers.
+
