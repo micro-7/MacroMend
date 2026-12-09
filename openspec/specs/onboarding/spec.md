@@ -19,12 +19,16 @@ The app SHALL show onboarding on launch until the user completes it, and SHALL N
 - **THEN** the Today tab is shown directly
 
 ### Requirement: Onboarding steps and order
-Onboarding SHALL ask, in order, for goal, daily targets, diet type, meal slots and usual foods, with Back available on every step after the first.
+Onboarding SHALL ask, in order, for goal (with an optional "What should we call you?" name field on the same step), daily targets, diet type, meal slots and usual foods, with Back available on every step after the first. Leaving the name empty SHALL NOT block continuing.
 
 #### Scenario: Going back keeps answers
-- **GIVEN** the user has chosen a goal and moved to the targets step
+- **GIVEN** the user has entered a name, chosen a goal and moved to the targets step
 - **WHEN** the user taps Back
-- **THEN** the goal step is shown with the earlier choice still selected
+- **THEN** the goal step is shown with the earlier name and choice still there
+
+#### Scenario: Skipping the name
+- **WHEN** the user leaves the name empty, picks a goal and taps Next
+- **THEN** the targets step is shown
 
 ### Requirement: No account or network needed
 Onboarding SHALL complete without sign-in and without a network connection.

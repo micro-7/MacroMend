@@ -2,14 +2,13 @@
 
 **Read this first in a new session.** It says where MacroMend stands and what the owner still has to do. Update it at the end of every piece of work and commit it with the change.
 
-Last updated: 26 November 2026. Open items: phone checks 1 to 3, archiving `refresh-ui`, the "chole bhature" Not found decision, the SonarCloud follow-up and the GitHub release (below).
+Last updated: 9 December 2026. Open items: phone checks 1 to 3, the "chole bhature" Not found decision, the SonarCloud follow-up and the GitHub release (below).
 
 ## Where we are
 
 - MacroMend is a working Android diet app (Expo + TypeScript), built entirely through OpenSpec changes.
-- All 8 original changes are built and **archived** (`openspec/changes/archive/`); their requirements are in `openspec/specs/` (18 specs).
-- **`add-theme-modes`** (new mint and teal look, light and dark themes, Settings → Appearance with Light / Dark / System) is **built and pushed but not archived yet**, and not yet checked on the phone. Archive it **after** `refresh-ui` (it modifies the `app-appearance` spec that `refresh-ui` adds): `openspec archive refresh-ui -y`, then `openspec archive add-theme-modes -y`, only when the owner says so.
-- **`refresh-ui`** (dark look, Today rings, floating tab bar, optional name) is **built and pushed but not archived yet**. The owner archives it after the phone checks, by saying "archive it".
+- All 8 original changes are built and **archived** (`openspec/changes/archive/`); their requirements are in `openspec/specs/`.
+- **`refresh-ui`** (Today rings, floating tab bar, optional name) and **`add-theme-modes`** (mint and teal look, light and dark themes, Settings → Appearance with Light / Dark / System) are built, checked on the phone and **archived** (9 December 2026). There are no active OpenSpec changes; the specs are in `openspec/specs/` (19, including `app-appearance`).
 - `README.md` (repo front page) explains the app, privacy, installing the APK, running and building on a PC, project structure and workflows. Keep it in step when those change. The code is under the MIT licence (`LICENSE`).
 - The owner tests only on an Android phone, using the APK from the "Android APK" GitHub Actions workflow (runs on every push to `main` that changes code; docs-only and OpenSpec-only pushes do not build).
 
@@ -20,9 +19,9 @@ Do these in order, with the newest APK:
 1. **Test phone model, Run again** (Settings → Phone model → Test phone model). Last score was 26 / 30; fixes for the 4 misses were made since. Send the score and the missed sentences. Do this before step 2, because step 2 deletes the model.
 2. **Delete all my data** (Settings → About) and confirm. Check: onboarding starts in the new dark look; the first step asks "What should we call you? (optional)" and continues when it is left empty; Back keeps the typed name; AI providers are empty; the phone model is gone; searching "roti" on Log still finds it. After this the owner has to redo onboarding, add the AI key again and download the phone model again.
 3. Anything that looks wrong on the new screens (hard-to-read text, cut-off cards, tab bar covering content): send a screenshot.
-3b. **Theme check (`add-theme-modes`):** the 7 phone checks at the end of `openspec/changes/add-theme-modes/tasks.md` (light and dark in both phone modes, live switching, Settings → Appearance, Today, tab bar, all screens in light mode).
+3b. **Last theme check (optional, do it after step 1 and step 2):** after Delete all my data, onboarding shows in the phone's theme and Settings → Appearance is back on System. (The other theme checks were done by the owner; the checklist is in `openspec/changes/archive/2026-12-09-add-theme-modes/tasks.md`.)
 
-4. **Archive `refresh-ui`, then `add-theme-modes`** (the two open OpenSpec changes). Do this only after steps 1 to 3b pass and the owner says "archive it". Run `openspec archive refresh-ui -y` (it merges the change's requirements into `openspec/specs/` and moves it to `openspec/changes/archive/`), then `openspec validate --specs --strict`, update this file, commit as the owner and push to `main`. Never archive without the owner's say-so.
+4. Nothing is waiting to be archived now.
 
 ### If something breaks after the lint clean-up
 
