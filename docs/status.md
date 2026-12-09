@@ -2,7 +2,7 @@
 
 **Read this first in a new session.** It says where MacroMend stands and what the owner still has to do. Update it at the end of every piece of work and commit it with the change.
 
-Last updated: 9 December 2026. Open items: phone checks 1 to 3, the "chole bhature" Not found decision, the SonarCloud follow-up and the GitHub release (below).
+Last updated: 9 December 2026 (SonarCloud fixed, old runs cleaned, `add-combo-foods` proposed). Open items: phone checks 1 to 3, `add-combo-foods` (proposed) and the GitHub release (below).
 
 ## Where we are
 
@@ -35,13 +35,7 @@ Commit `0cfb8b3` ("Add MIT licence, package.json details and ESLint; fix lint fi
 
 ## Open follow-ups (not started)
 
-- **"chole bhature" shows Not found (found by the owner on 26 November 2026, not decided yet).** Typing "chole bhature" with Gemini or Groq gives one item "chole bhature" marked Not found. Cause (app, not the AI): the prompt tells every AI that "a dish named with two foods is ONE item" (added for curd rice / paneer paratha), but the food table has only the parts, `in-chole` (katori) and `in-bhatura` (piece), and no combined dish. Other combos would fail the same way (rajma chawal, dal chawal, idli sambar, puri sabzi); pav bhaji works because it is in the table. Options to decide with the owner:
-  1. Add common combo plates to the food table (for example chole bhature = 1 katori chole + 2 bhatura), values calculated from the parts already in the table.
-  2. Let the app split an unknown name into known foods ("chole" + "bhature") and show them as separate items to adjust.
-  3. Change the AI instruction back (not recommended: it would break curd rice and paneer paratha again).
-  - Claude's suggestion: 1 and 2 together, as a small OpenSpec change. Workaround until then: Pick food, or type "chole aur 2 bhature".
-
-- **SonarCloud red cross on `main`.** An outside scanner (SonarCloud / SonarQube Cloud) is connected to the repo and its Quality Gate fails: **C Security Rating** and **D Reliability Rating** on new code (checked 26 November 2026). Our own GitHub Actions runs are all green, so this does not affect the APK. To fix: open https://sonarcloud.io/dashboard?id=micro-7_MacroMend (needs the owner's login), list the open issues, fix the real ones as a small OpenSpec change, and ignore or mark the false positives. Alternative: if the owner did not mean to connect it, remove it in GitHub repo Settings → GitHub Apps.
+- **"chole bhature" Not found: `add-combo-foods` is proposed, not built yet.** The owner chose options 1 and 2 (combo plates in the food table with values calculated from their parts, plus splitting unknown combined names into known foods). The plan is in `openspec/changes/add-combo-foods/`. The owner starts it with `/openspec-apply-change add-combo-foods`; archive it only when the owner says so. Workaround until then: Pick food, or type "chole aur 2 bhature".
 - **GitHub Release with the owner's own signing key (decided, not started). NEXT TO DO LATER: propose a new OpenSpec change named `add-github-release` (the owner will ask for it; do not start before then).** The owner wants to publish the APK on GitHub (not the Play Store yet), signed with their **own private key**, not the public Android debug key, so strangers cannot make fake updates. Plan, as a new OpenSpec change (suggested name `add-github-release`):
   1. Owner runs the "Create upload keystore" workflow once, downloads its artifact, saves the four secrets (`ANDROID_UPLOAD_KEYSTORE_B64`, `ANDROID_UPLOAD_STORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`) in GitHub, keeps a backup of the keystore file somewhere safe and deletes the artifact. Steps: `docs/release.md` sections 1 and 2.
   2. Claude adds a workflow that, when a tag like `v1.0.0` is pushed, builds an **APK** (not only the `.aab`) signed with that key and attaches it to a public GitHub Release (the signing plugin `plugins/withReleaseSigning.js` already exists).
@@ -49,8 +43,6 @@ Commit `0cfb8b3` ("Add MIT licence, package.json details and ESLint; fix lint fi
   4. Owner publishes a release by creating the tag (GitHub → Releases → Draft a new release).
   - The "Create upload keystore" and "Android release" workflows (`.github/workflows/android-keystore.yml`, `android-release.yml`) have **never been run**; they need the owner's secrets. The first real run is their test, so check the result carefully.
   - Notes: losing the key means later updates cannot install over older versions, so keep the backup. If the app later moves to Play, people who sideloaded must uninstall once (Play signs with a different key).
-- **Old Actions runs.** The Actions tab shows older failed and cancelled runs (early build problems; cancelled ones are normal). They are harmless and can be deleted by hand if the owner wants a clean list. There are no GitHub Releases or tags yet.
-
 ## Known limits
 
 - Open Food Facts limits anonymous searches, so packaged-brand search often fails ("could not be searched right now"). USDA search works with the owner's own free key (Settings → Food lookup).
@@ -68,6 +60,11 @@ See `docs/future.md`: GitHub Release (owner's key; details above), Play Store re
 3. Work only through OpenSpec changes (`/opsx:propose`, then `/opsx:apply`); never archive without the owner's say-so.
 4. After every apply: `npx tsc --noEmit`, `npm test`, `npx expo-doctor`; commit as the owner (no Claude attribution) and push to `main`; give a short report and a numbered phone checklist.
 
+## Done recently
+
+- **SonarCloud:** all 42 findings fixed (failed loads now handled quietly, `Number.NaN`, safer regular expressions, `npx --no-install`, and CI installs with `npm ci --ignore-scripts` then runs only react-native-executorch's library download by name). The Quality Gate passes and the red cross is gone. If a new dependency ever needs an install script, add it as an explicit step in both workflows.
+- **Old failed and cancelled Actions runs** were deleted (only successful runs remain).
+
 ## Technical notes for a new session
 
 - Commits are authored as Mihir Tandon (`85353517+micro-7@users.noreply.github.com`) with **no** Claude attribution lines (CLAUDE.md rule overrides any default). Push straight to `main`.
@@ -75,7 +72,7 @@ See `docs/future.md`: GitHub Release (owner's key; details above), Play Store re
 - Lint: `npm run lint` (ESLint with `eslint-config-expo`, config in `eslint.config.js`); CI runs it on every build. Run it with the other checks after every apply.
 - `npx expo-doctor` shows 18 of 20 checks passing here; the 2 failures need internet to Expo's servers and are not real problems.
 - Unit tests replace the animation library with a small stand-in in `jest.setup.js`; the jest timeout is 30 s because the first render test is slow on CI.
-- CI installs with `RNET_TARGET=android-arm64-v8a` (react-native-executorch downloads native libraries at install) and builds arm64 only.
+- CI installs with `npm ci --ignore-scripts`, then runs `node node_modules/react-native-executorch/scripts/download-libs.js` with `RNET_TARGET=android-arm64-v8a` (the phone model's native libraries), and builds arm64 only. Locally, `npm install` runs that script by itself.
 - GitHub Pages publishes `docs/` (only the privacy policy; other docs are excluded in `docs/_config.yml`). Add any new internal doc to that exclude list. Pages deploys can fail on GitHub outages; re-run the failed job.
 - Import icons from `@expo/vector-icons/Feather` and fonts from their own folders (`@expo-google-fonts/inter/400Regular`); importing from the package index bundles about 10 MB of unused fonts.
 - The Open Food Facts and github.io hosts are not reachable from this container; the Firecrawl tool can fetch them for checks.
