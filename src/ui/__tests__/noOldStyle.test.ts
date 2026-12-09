@@ -18,8 +18,17 @@ describe('dark style everywhere', () => {
     expect(FILES.length).toBeGreaterThan(50);
   });
 
-  it('no file uses the old colour names', () => {
-    const offenders = FILES.filter((f) => /\bcolors\.(background|surface|primary)\b|palette\.coral/.test(read(f)));
+  it('no file uses the old fixed colour table', () => {
+    const offenders = FILES.filter((f) => /import \{[^}]*\bpalette\b[^}]*\} from '[^']*theme'/.test(read(f)) || /\bcolors\.(background|surface|primary)\b|palette\.coral/.test(read(f)));
+    expect(offenders).toEqual([]);
+  });
+
+  it('no file builds styles from colours when the module loads (that would ignore the chosen theme)', () => {
+    // A module-level `const x = StyleSheet.create({ ... })` that mentions a colour; colours must come from makeStyles().
+    const offenders = FILES.filter((f) => {
+      const code = read(f);
+      return [...code.matchAll(/^(?:export )?const \w+ = StyleSheet\.create\(\{[\s\S]*?^\}\);/gm)].some((m) => /\b(?:palette|colors|darkColors|lightColors)\./.test(m[0]));
+    });
     expect(offenders).toEqual([]);
   });
 

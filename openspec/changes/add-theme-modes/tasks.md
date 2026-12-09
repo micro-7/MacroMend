@@ -14,9 +14,9 @@
 
 ## 3. Screens
 
-- [ ] 3.1 Convert Today, the tabs layout, Log and Settings to theme-aware styles; verify the Today, Log and tab bar tests pass in both themes
-- [ ] 3.2 Convert entry, confirm, Fix my day, the online food flow, food picker and their forms; verify the existing tests pass
-- [ ] 3.3 Convert every manage screen (profile, slots, usual foods, AI providers, provider, my foods, food, food lookup, phone model, test phone model, About), onboarding steps and the error screen; remove the temporary `palette` alias; verify a source test fails if any file builds styles from colours at module load
+- [x] 3.1 Convert Today, the tabs layout, Log and Settings to theme-aware styles; verify the Today, Log and tab bar tests pass in both themes
+- [x] 3.2 Convert entry, confirm, Fix my day, the online food flow, food picker and their forms; verify the existing tests pass
+- [x] 3.3 Convert every manage screen (profile, slots, usual foods, AI providers, provider, my foods, food, food lookup, phone model, test phone model, About), onboarding steps and the error screen; remove the temporary `palette` alias; verify a source test fails if any file builds styles from colours at module load
 
 ## 4. Appearance setting
 

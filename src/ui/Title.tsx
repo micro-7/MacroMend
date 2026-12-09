@@ -1,4 +1,4 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+import { Text, type TextProps } from 'react-native';
 import { useTheme } from './ThemeContext';
 import { fonts, type as typeScale } from './theme';
 
@@ -32,7 +32,7 @@ export function Title({
   const base = typeScale[size];
   const plain = children.replace(/\*/g, '');
   return (
-    <Text accessibilityRole="header" accessibilityLabel={plain} style={[styles.text, base, { color: color ?? colors.text }, style]} {...rest}>
+    <Text accessibilityRole="header" accessibilityLabel={plain} style={[base, { color: color ?? colors.text }, style]} {...rest}>
       {splitEmphasis(children).map((p, i) => (
         <Text key={i} style={{ fontFamily: fonts.display, color: p.emphasis ? emphasisColor ?? colors.accent : color ?? colors.text }}>
           {p.text}
@@ -41,5 +41,3 @@ export function Title({
     </Text>
   );
 }
-
-const styles = StyleSheet.create({ text: {} });

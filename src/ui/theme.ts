@@ -101,9 +101,3 @@ export const type = {
   small: { fontFamily: fonts.body, fontSize: 13 },
   number: { fontFamily: fonts.bold, fontSize: 26, fontVariant: ['tabular-nums'] as const },
 } as const;
-
-/**
- * TEMPORARY: the old fixed colours, so screens that are not converted to `useTheme()` yet keep compiling (dark
- * only). The last group of this change removes it.
- */
-export const palette = { ...darkColors, coral: darkColors.accent };

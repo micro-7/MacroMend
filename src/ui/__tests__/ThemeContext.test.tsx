@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import * as SystemUI from 'expo-system-ui';
 import { migrate } from '../../db/migrations';
@@ -14,7 +15,9 @@ jest.mock('../useSystemScheme', () => ({ useSystemScheme: () => mockSystem }));
 const seen: { current: ThemeValue | null } = { current: null };
 function Probe() {
   const theme = useTheme();
-  seen.current = theme;
+  useEffect(() => {
+    seen.current = theme;
+  });
   return null;
 }
 const theme = () => seen.current!;
@@ -142,8 +145,11 @@ describe('makeStyles', () => {
   });
   const bg: { current: unknown } = { current: null };
   function Box() {
-    bg.current = useStyles().box.backgroundColor;
+    const background = useStyles().box.backgroundColor;
     useCounted();
+    useEffect(() => {
+      bg.current = background;
+    });
     return null;
   }
 
