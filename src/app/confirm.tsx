@@ -45,7 +45,7 @@ export default function ConfirmScreen() {
     const ids = [...new Set((session?.items ?? []).flatMap((i) => (i.foodId ? [i.foodId] : [])))];
     getFoodsByIds(db, ids).then((rows) => {
       if (!cancelled) setFoods(new Map(rows.map((f) => [f.id, toConfirmFood(f)])));
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

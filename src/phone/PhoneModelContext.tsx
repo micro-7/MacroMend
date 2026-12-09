@@ -77,7 +77,7 @@ export function PhoneModelProvider({ db, services = {}, children }: { db: Db; se
       phoneOnlyRef.current = only;
       setPhoneOnlyState(only);
       setFacts(f);
-    })();
+    })().catch(() => undefined);
     return () => {
       cancelled = true;
       unsubscribe();

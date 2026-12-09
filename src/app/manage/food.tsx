@@ -26,7 +26,7 @@ export default function FoodScreen() {
     let cancelled = false;
     getFoodById(db, id).then((f) => {
       if (!cancelled) setFood(f);
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

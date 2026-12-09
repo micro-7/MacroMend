@@ -27,10 +27,10 @@ export default function PhoneModelScreen() {
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      phone.refreshFacts();
+      phone.refreshFacts().catch(() => undefined);
       listProviders(db).then((p) => {
         if (!cancelled) setCloudExhausted(allProvidersOutOfQuota(p, new Date()));
-      });
+      }).catch(() => undefined);
       return () => {
         cancelled = true;
       };

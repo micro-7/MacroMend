@@ -1,6 +1,13 @@
 import { normalizeUnit, parseQuantityWords, resolveQuantity } from '../quantityWords';
 
 describe('parseQuantityWords', () => {
+  it('ignores sentence punctuation at the end', () => {
+    expect(parseQuantityWords('two.')).toBe(2);
+    expect(parseQuantityWords('do!?')).toBe(2);
+    expect(parseQuantityWords('1/2,.')).toBe(0.5);
+    expect(parseQuantityWords('...')).toBeNull();
+  });
+
   it.each([
     ['ek', 1], ['do', 2], ['teen', 3], ['char', 4], ['paanch', 5], ['chhe', 6], ['saat', 7], ['aath', 8], ['nau', 9], ['das', 10],
     ['aadha', 0.5], ['dedh', 1.5], ['dhai', 2.5], ['sawa', 1.25],

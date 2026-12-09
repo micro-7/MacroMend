@@ -28,7 +28,7 @@ export default function LookupSettings() {
         setEnabled(on);
         setSavedKey(k);
       }
-    })();
+    })().catch(() => undefined);
     return () => {
       cancelled = true;
     };

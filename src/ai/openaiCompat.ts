@@ -59,11 +59,17 @@ function contentOf(json: unknown): string | null {
   return null;
 }
 
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end--;
+  return url.slice(0, end);
+}
+
 async function post(p: CloudProvider, messages: ChatMessage[], jsonMode: boolean, fetchFn: typeof fetch, timeoutMs: number): Promise<CallResult & { status?: number; body?: string }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetchFn(`${p.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+    const res = await fetchFn(`${trimTrailingSlashes(p.baseUrl)}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${p.apiKey}` },
       body: JSON.stringify({

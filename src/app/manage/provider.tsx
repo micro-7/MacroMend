@@ -24,7 +24,7 @@ export default function ProviderScreen() {
       const provider = (await getProvider(db, id)) ?? undefined;
       const key = provider ? await secureKeyStore.get(provider.id) : null;
       if (!cancelled) setState({ provider, key });
-    })();
+    })().catch(() => undefined);
     return () => {
       cancelled = true;
     };

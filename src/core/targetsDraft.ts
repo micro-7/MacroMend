@@ -37,7 +37,7 @@ export type TargetsResult =
 
 function parse(text: string): number {
   const t = text.trim();
-  return t === '' ? NaN : Number(t);
+  return t === '' ? Number.NaN : Number(t);
 }
 
 function rangeError(value: number, r: { min: number; max: number }, label: string): string | null {

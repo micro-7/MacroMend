@@ -136,8 +136,9 @@ export function largestQtyWithin(s: StapleInfo, budgetKcal: number): number | nu
 export function closestQtyTo(s: StapleInfo, targetKcal: number, budgetKcal: number): number | null {
   const fits = qtyOptions(s).filter((q) => nutritionFor(s, q).kcal <= budgetKcal + EPS);
   if (fits.length === 0) return null;
-  return fits.reduce((best, q) =>
-    Math.abs(nutritionFor(s, q).kcal - targetKcal) < Math.abs(nutritionFor(s, best).kcal - targetKcal) ? q : best,
+  return fits.slice(1).reduce(
+    (best, q) => (Math.abs(nutritionFor(s, q).kcal - targetKcal) < Math.abs(nutritionFor(s, best).kcal - targetKcal) ? q : best),
+    fits[0],
   );
 }
 

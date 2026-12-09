@@ -44,7 +44,7 @@ jobs:
         run: npm run licenses
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npx --no-install tsc --noEmit
 
       - name: Lint
         run: npm run lint
@@ -53,7 +53,7 @@ jobs:
         run: npm test --if-present -- --ci
 
       - name: Generate native Android project
-        run: npx expo prebuild --platform android --clean --no-install
+        run: npx --no-install expo prebuild --platform android --clean --no-install
         env:
           ANDROID_VERSION_CODE: ${{ github.run_number }}
 

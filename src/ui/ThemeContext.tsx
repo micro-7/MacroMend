@@ -41,7 +41,7 @@ export function ThemeProvider({ db, children }: { db: Db | null; children: React
         if (cancelled) return;
         setModeState(parseThemeMode(raw));
         setLoaded(true);
-      });
+      }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

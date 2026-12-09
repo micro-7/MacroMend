@@ -36,7 +36,7 @@ export default function AiStep() {
     let cancelled = false;
     listProviders(db).then((p) => {
       if (!cancelled) setProviders(p);
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

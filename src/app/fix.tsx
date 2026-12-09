@@ -28,7 +28,7 @@ export default function FixMyDay() {
     let cancelled = false;
     listStaples(db).then((rows) => {
       if (!cancelled) setStaples(rows.map(toStapleInfo));
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

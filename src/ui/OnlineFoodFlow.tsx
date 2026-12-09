@@ -77,7 +77,7 @@ export function OnlineFoodFlow({
     const id = ++runId.current;
     services.search(query).then((r) => {
       if (runId.current === id) setSearch(r);
-    });
+    }).catch(() => undefined);
   }, [visible, query, services]);
 
   const finish = async (save: () => Promise<FoodRow>) => {

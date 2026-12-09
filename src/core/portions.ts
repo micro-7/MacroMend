@@ -74,10 +74,11 @@ export function formatProtein(g: number): string {
  */
 export function parseQty(text: string): number {
   const t = text.trim().replace(',', '.');
-  if (t === '') return NaN;
+  if (t === '') return Number.NaN;
   const mixed = /^(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(t);
   if (mixed) return Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
   const frac = /^(\d+)\s*\/\s*(\d+)$/.exec(t);
   if (frac) return Number(frac[1]) / Number(frac[2]);
-  return /^\d*\.?\d+$/.test(t) ? Number(t) : NaN;
+  // Digits with an optional fraction ("12", "1.5"), or just a fraction (".5").
+  return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(t) ? Number(t) : Number.NaN;
 }

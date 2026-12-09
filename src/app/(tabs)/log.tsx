@@ -47,7 +47,7 @@ export default function LogScreen() {
     let cancelled = false;
     listStaples(db).then((rows) => {
       if (!cancelled) setUsual(rows.map((r) => r.food));
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -59,7 +59,7 @@ export default function LogScreen() {
     // Logging is never limited by diet type, so search every food.
     searchFoods(db, query, { limit: 60 }).then((r) => {
       if (!cancelled) setResults(r);
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

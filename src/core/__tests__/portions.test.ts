@@ -82,6 +82,6 @@ describe('parseQty', () => {
   });
 
   it('returns NaN for anything else', () => {
-    for (const bad of ['', 'abc', '1..2', '1/0x', '-1', '1e3']) expect(Number.isNaN(parseQty(bad))).toBe(true);
+    for (const bad of ['', 'abc', '1..2', '1.2.3', '5.', '.', '1/0x', '-1', '1e3']) expect(Number.isNaN(parseQty(bad))).toBe(true);
   });
 });

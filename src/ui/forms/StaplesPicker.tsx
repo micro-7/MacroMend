@@ -17,7 +17,7 @@ import { makeStyles, useTheme } from '@/ui/ThemeContext';
 function QtyRow({ item, onQty, onRemove }: { item: StapleDraft; onQty: (qty: string) => void; onRemove: () => void }) {
   const styles = useStyles();
   const palette = useTheme().colors;
-  const n = item.qty.trim() === '' ? NaN : Number(item.qty);
+  const n = item.qty.trim() === '' ? Number.NaN : Number(item.qty);
   const error = validateUsualQty(n, item.food.unit);
   return (
     <View style={styles.selRow}>
@@ -62,7 +62,7 @@ export function StaplesPicker({
     let cancelled = false;
     getFoodsByIds(db, QUICK_PICKS[dietType]).then((r) => {
       if (!cancelled) setQuick(r);
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -72,7 +72,7 @@ export function StaplesPicker({
     let cancelled = false;
     searchFoods(db, query, { categories: showAll ? undefined : categories, limit: 60 }).then((r) => {
       if (!cancelled) setResults(r);
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

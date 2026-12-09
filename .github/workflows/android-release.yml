@@ -46,12 +46,12 @@ jobs:
 
       - name: Typecheck and test
         run: |
-          npx tsc --noEmit
+          npx --no-install tsc --noEmit
           npm run lint
           npm test -- --ci
 
       - name: Generate native Android project
-        run: npx expo prebuild --platform android --clean --no-install
+        run: npx --no-install expo prebuild --platform android --clean --no-install
         env:
           ANDROID_VERSION_CODE: ${{ github.run_number }}
 

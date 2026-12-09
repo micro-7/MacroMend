@@ -30,7 +30,7 @@ export default function MyFoodsScreen() {
       let cancelled = false;
       listSavedFoods(db).then((f) => {
         if (!cancelled) setFoods(f);
-      });
+      }).catch(() => undefined);
       return () => {
         cancelled = true;
       };

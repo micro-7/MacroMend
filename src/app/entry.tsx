@@ -59,7 +59,7 @@ export default function EntryScreen() {
       } else {
         setMissing(true);
       }
-    })();
+    })().catch(() => undefined);
     return () => {
       cancelled = true;
     };

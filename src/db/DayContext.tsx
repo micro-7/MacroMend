@@ -34,7 +34,7 @@ export function DayProvider({ db, children }: { db: Db; children: ReactNode }) {
     const date = todayKey();
     listLogs(db, date).then((logs) => {
       if (!cancelled) setState({ date, logs });
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

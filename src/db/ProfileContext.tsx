@@ -28,7 +28,7 @@ export function ProfileProvider({ db, children }: { db: Db; children: ReactNode 
     let cancelled = false;
     getProfile(db).then((profile) => {
       if (!cancelled) setState({ loaded: true, profile });
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

@@ -19,7 +19,7 @@ export default function StaplesSettings() {
     let cancelled = false;
     listStaples(db).then((rows) => {
       if (!cancelled) setSelected(rows.map((r) => ({ food: r.food, qty: String(r.usualQty) })));
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

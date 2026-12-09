@@ -9,6 +9,12 @@ const slots = [{ id: 'breakfast', name: 'Breakfast' }, { id: 'lunch', name: 'Lun
 const messages = buildMessages('2 samosa', slots);
 
 describe('callChat', () => {
+  it.each(['https://api.example.com/v1', 'https://api.example.com/v1/', 'https://api.example.com/v1///'])('builds the same address from %s', async (baseUrl) => {
+    const fetchFn = jest.fn().mockResolvedValue(chatOk(ITEMS_JSON));
+    await callChat({ ...provider, baseUrl }, messages, { fetchFn });
+    expect(fetchFn.mock.calls[0][0]).toBe('https://api.example.com/v1/chat/completions');
+  });
+
   it('posts an OpenAI-format request with the key, model and JSON mode', async () => {
     const fetchFn = jest.fn().mockResolvedValue(chatOk(ITEMS_JSON));
     const r = await callChat(provider, messages, { fetchFn });

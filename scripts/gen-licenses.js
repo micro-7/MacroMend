@@ -6,7 +6,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const rows = [];
-for (const name of Object.keys(pkg.dependencies ?? {}).sort()) {
+for (const name of Object.keys(pkg.dependencies ?? {}).sort((a, b) => a.localeCompare(b))) {
   try {
     const dep = JSON.parse(fs.readFileSync(path.join(root, 'node_modules', name, 'package.json'), 'utf8'));
     const license = typeof dep.license === 'string' ? dep.license : dep.license?.type ?? 'See package';

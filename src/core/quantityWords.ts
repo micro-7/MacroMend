@@ -25,9 +25,16 @@ function wordValue(w: string): number | null {
  * Read a quantity written as words or digits: "2", "do", "teen", "aadha", "dedh", "sawa do",
  * "saadhe teen", "one and a half", "half", "1/2". Returns null when it cannot be read.
  */
+/** Remove any of `chars` from the end of `text`. */
+function stripTrailing(text: string, chars: string): string {
+  let end = text.length;
+  while (end > 0 && chars.includes(text[end - 1])) end--;
+  return text.slice(0, end);
+}
+
 export function parseQuantityWords(input: string | number): number | null {
   if (typeof input === 'number') return Number.isFinite(input) && input > 0 ? input : null;
-  const t = input.trim().toLowerCase().replace(/[.,!?]+$/, '').replace(/\s+/g, ' ');
+  const t = stripTrailing(input.trim().toLowerCase(), '.,!?').replace(/\s+/g, ' ');
   if (!t) return null;
 
   const direct = parseQty(t);

@@ -63,16 +63,16 @@ export default function SettingsScreen() {
       let cancelled = false;
       countFoods(db).then((n) => {
         if (!cancelled) setFoods(n);
-      });
+      }).catch(() => undefined);
       listProviders(db).then((p) => {
         if (!cancelled) setProviderCount(p.filter((x) => x.enabled).length);
-      });
+      }).catch(() => undefined);
       listSavedFoods(db).then((f) => {
         if (!cancelled) setSavedFoods(f.length);
-      });
+      }).catch(() => undefined);
       isOnlineLookupEnabled(db).then((on) => {
         if (!cancelled) setLookupOn(on);
-      });
+      }).catch(() => undefined);
       return () => {
         cancelled = true;
       };

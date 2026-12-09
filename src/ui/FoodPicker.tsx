@@ -41,7 +41,7 @@ export function FoodPicker({
     let cancelled = false;
     searchFoods(db, query, { limit: 60 }).then((r) => {
       if (!cancelled) setResults(r);
-    });
+    }).catch(() => undefined);
     return () => {
       cancelled = true;
     };

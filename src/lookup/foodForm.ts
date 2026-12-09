@@ -35,7 +35,7 @@ export interface FoodFormParsed {
   proteinPer100g: number;
 }
 
-const num = (t: string): number => (t.trim() === '' ? NaN : Number(t.trim().replace(',', '.')));
+const num = (t: string): number => (t.trim() === '' ? Number.NaN : Number(t.trim().replace(',', '.')));
 
 /** Check the form. Returns the parsed food, or a message per field. */
 export function validateFoodForm(v: FoodFormValues): { ok: true; food: FoodFormParsed } | { ok: false; errors: FoodFormErrors } {

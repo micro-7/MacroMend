@@ -68,7 +68,7 @@ export function buildStaples(drafts: StapleDraft[]): BuildResult<StapleInput[]> 
   const out: StapleInput[] = [];
   for (const d of drafts) {
     const qty = num(d.qty);
-    const err = validateUsualQty(qty ?? NaN, d.food.unit);
+    const err = validateUsualQty(qty ?? Number.NaN, d.food.unit);
     if (err) return { ok: false, error: `${d.food.name}: ${err}` };
     out.push({ foodId: d.food.id, usualQty: qty as number, usualUnit: d.food.unit });
   }
