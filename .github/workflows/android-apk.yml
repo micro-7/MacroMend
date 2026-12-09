@@ -33,10 +33,15 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # No package may run install scripts on its own. The one script the build needs is run by name below.
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: Download the phone model's native libraries
+        # react-native-executorch's own install step; the APK only needs arm64 Android.
+        run: node node_modules/react-native-executorch/scripts/download-libs.js
         env:
-          # react-native-executorch downloads its native libraries at install time; the APK only needs arm64 Android.
+          INIT_CWD: ${{ github.workspace }}
           RNET_TARGET: android-arm64-v8a
           RNET_NO_X86_64: '1'
 
