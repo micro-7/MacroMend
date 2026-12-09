@@ -14,6 +14,7 @@ Everything is stored on your phone. There is no account, no login and no MacroMe
 - **Household measures:** piece, katori, bowl, glass, cup, scoop, tbsp, tsp, grams and more, with Hindi number words such as "do", "aadha", "dedh" and "sawa".
 - **Food table of 406 foods:** 155 Indian foods, 179 rows from USDA FoodData Central and 72 other common foods. Foods not in the table can be searched online (USDA FoodData Central and Open Food Facts) or estimated by AI, always marked "est." until you check them.
 - **Today screen:** rings for calories left, protein left and meals logged, and your meals as cards.
+- **Light, Dark or System theme** (Settings → Appearance), in a mint and teal look. System follows the phone's setting.
 - **Fix my day:** builds the rest of the day from your usual foods to fit the calories and protein that are left.
 - **Phone model (optional):** Gemma 4 E2B, downloaded in the app (about 3 GB) and run on the phone, so typed logging works with no internet and no key. Needs a phone with about 8 GB of RAM and about 4 GB free space.
 - **Works offline** for everything except AI providers, online food search and the model download.

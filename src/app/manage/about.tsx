@@ -14,7 +14,7 @@ import { usePhoneModelOptional } from '@/phone/PhoneModelContext';
 import { Button, Hint, SectionTitle } from '@/ui/kit';
 import { Screen } from '@/ui/Screen';
 
-import { makeStyles } from '@/ui/ThemeContext';
+import { makeStyles, useTheme } from '@/ui/ThemeContext';
 
 export function buildNumber(): string {
   const extra = Constants.expoConfig?.extra as { buildNumber?: number } | undefined;
@@ -26,6 +26,7 @@ export default function AboutScreen() {
   const db = useDb();
   const { reload } = useProfile();
   const { clear } = useParseSession();
+  const theme = useTheme();
   const phone = usePhoneModelOptional();
   const [showLicences, setShowLicences] = useState(false);
   const [wiping, setWiping] = useState(false);
@@ -37,6 +38,7 @@ export default function AboutScreen() {
     try {
       // Reset the in-memory switch first: wiping removes the stored setting itself.
       await phone?.setPhoneOnly(false);
+      await theme.setMode('system');
       await wipeAllData(db, { keys: secureKeyStore, deleteModel: async () => void (await phone?.remove()) });
       clear();
       await reload(); // the route guard then moves to onboarding

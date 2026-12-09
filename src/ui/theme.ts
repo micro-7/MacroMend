@@ -5,6 +5,9 @@ export const radius = { card: 16, hero: 24, input: 12, pill: 999 } as const;
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type Scheme = 'light' | 'dark';
 
+/** How each mode is named in Settings. */
+export const MODE_LABELS: Record<ThemeMode, string> = { light: 'Light', dark: 'Dark', system: 'System' };
+
 /** The colours a theme must define. Both themes use exactly these names. */
 export interface Colors {
   bg: string;

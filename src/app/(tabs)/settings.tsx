@@ -18,6 +18,7 @@ import { Screen } from '@/ui/Screen';
 import { SectionTitle } from '@/ui/kit';
 
 import { makeStyles, useTheme } from '@/ui/ThemeContext';
+import { MODE_LABELS } from '@/ui/theme';
 
 type IconName = keyof typeof Feather.glyphMap;
 
@@ -52,6 +53,7 @@ export default function SettingsScreen() {
   const [providerCount, setProviderCount] = useState<number | null>(null);
   const [savedFoods, setSavedFoods] = useState<number | null>(null);
   const [lookupOn, setLookupOn] = useState<boolean | null>(null);
+  const theme = useTheme();
   const phone = usePhoneModelOptional();
   const phoneValue = !phone || !phone.facts ? undefined : !isSupportedPhone(phone.facts) ? 'Not supported' : phone.state.status === 'ready' ? (phone.phoneOnly ? 'Always on' : 'Ready') : phone.state.status === 'downloading' ? `${Math.round(phone.state.progress * 100)}%` : phone.state.status === 'incomplete' ? 'Paused' : 'Not downloaded';
 
@@ -105,6 +107,7 @@ export default function SettingsScreen() {
           value={lookupOn === null ? undefined : lookupOn ? 'On' : 'Off'}
           onPress={() => router.push('/manage/lookup')}
         />
+        <Row icon="moon" label="Appearance" value={MODE_LABELS[theme.mode]} onPress={() => router.push('/manage/appearance')} />
         </Card>
 
         <SectionTitle>About</SectionTitle>

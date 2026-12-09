@@ -20,7 +20,7 @@
 
 ## 4. Appearance setting
 
-- [ ] 4.1 Add Settings → Appearance (a row showing the current choice that opens Light / Dark / System options); verify a render test that choosing an option saves `theme_mode` and changes the theme at once, and that "Delete all my data" leaves the app on System
+- [x] 4.1 Add Settings → Appearance (a row showing the current choice that opens Light / Dark / System options); verify a render test that choosing an option saves `theme_mode` and changes the theme at once, and that "Delete all my data" leaves the app on System
 
 ## 5. Test this phase
 
