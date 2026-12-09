@@ -8,23 +8,25 @@ import { DayProvider } from '@/db/DayContext';
 import { DbProvider } from '@/db/DbContext';
 import { ProfileProvider, useProfile } from '@/db/ProfileContext';
 import { PhoneModelProvider } from '@/phone/PhoneModelContext';
-import { useAppDatabase } from '@/db/useAppDatabase';
+import { useAppDatabase, type AppDatabaseState } from '@/db/useAppDatabase';
 import { useAppFonts } from '@/ui/useAppFonts';
 import { ErrorScreen } from '@/ui/ErrorScreen';
-import { darkHeader } from '@/ui/headerOptions';
-import { palette } from '@/ui/theme';
+import { useHeaderOptions } from '@/ui/headerOptions';
+import { ThemeProvider, useTheme } from '@/ui/ThemeContext';
+import { statusBarStyleFor } from '@/ui/theme';
 
 function Routes() {
   const { onboarded } = useProfile();
+  const header = useHeaderOptions();
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.bg } }}>
+    <Stack screenOptions={{ headerShown: false, contentStyle: header.contentStyle }}>
       {/* The app is only reachable once onboarding is finished; until then everything lands on step 1. */}
       <Stack.Protected guard={onboarded} redirectTo="/onboarding/goal">
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="manage" />
-        <Stack.Screen name="entry" options={{ presentation: 'modal', headerShown: true, ...darkHeader, title: 'Log food' }} />
-        <Stack.Screen name="fix" options={{ headerShown: true, ...darkHeader, title: 'Fix my day' }} />
-        <Stack.Screen name="confirm" options={{ presentation: 'modal', headerShown: true, ...darkHeader, title: 'Check and log' }} />
+        <Stack.Screen name="entry" options={{ presentation: 'modal', headerShown: true, ...header, title: 'Log food' }} />
+        <Stack.Screen name="fix" options={{ headerShown: true, ...header, title: 'Fix my day' }} />
+        <Stack.Screen name="confirm" options={{ presentation: 'modal', headerShown: true, ...header, title: 'Check and log' }} />
       </Stack.Protected>
       <Stack.Protected guard={!onboarded}>
         <Stack.Screen name="onboarding" />
@@ -33,22 +35,33 @@ function Routes() {
   );
 }
 
-// Keep the splash screen up until the fonts are ready, so headings never flash in the wrong font.
+// Keep the splash screen up until the fonts and the saved theme are ready, so nothing flashes in the wrong look.
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-export default function RootLayout() {
-  const { state, retry } = useAppDatabase();
+function AppRoot({ state, retry }: { state: AppDatabaseState; retry: () => void }) {
   const fontsReady = useAppFonts();
+  const { loaded: themeLoaded, scheme, colors } = useTheme();
+  // If the database failed there is no saved theme to wait for.
+  const ready = fontsReady && (themeLoaded || state.status === 'error');
   useEffect(() => {
-    if (fontsReady) SplashScreen.hideAsync().catch(() => undefined);
-  }, [fontsReady]);
-  if (!fontsReady) return null;
+    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+  }, [ready]);
+  if (!ready) return null;
 
-  if (state.status === 'error') return <ErrorScreen message={state.message} onRetry={retry} />;
+  const statusBar = <StatusBar style={statusBarStyleFor(scheme)} />;
+  if (state.status === 'error') {
+    return (
+      <>
+        {statusBar}
+        <ErrorScreen message={state.message} onRetry={retry} />
+      </>
+    );
+  }
   if (state.status === 'loading') {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.bg }}>
-        <ActivityIndicator size="large" color={palette.brandBright} />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg }}>
+        {statusBar}
+        <ActivityIndicator size="large" color={colors.brandBright} />
       </View>
     );
   }
@@ -59,12 +72,22 @@ export default function RootLayout() {
         <DayProvider db={state.db}>
           <PhoneModelProvider db={state.db}>
             <ParseSessionProvider>
-              <StatusBar style="light" />
+              {statusBar}
               <Routes />
             </ParseSessionProvider>
           </PhoneModelProvider>
         </DayProvider>
       </ProfileProvider>
     </DbProvider>
+  );
+}
+
+export default function RootLayout() {
+  const { state, retry } = useAppDatabase();
+  // The saved theme lives in the database, so the theme provider gets it as soon as it is open.
+  return (
+    <ThemeProvider db={state.status === 'ready' ? state.db : null}>
+      <AppRoot state={state} retry={retry} />
+    </ThemeProvider>
   );
 }

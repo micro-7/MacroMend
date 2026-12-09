@@ -30,7 +30,7 @@ export default function TodayScreen() {
     <Screen title={greeting(new Date(), profile.name)}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <HeroCard style={styles.hero}>
-          <Title size="hero" style={{ color: palette.onBrand }}>Not sure *what* to *eat* next?</Title>
+          <Title size="hero" color={palette.onBrand} emphasisColor="#CFFAEA">Not sure *what* to *eat* next?</Title>
           <Text style={styles.heroText}>We&apos;ll build the rest of your day from your usual foods, to fit what&apos;s left.</Text>
           <View style={{ marginTop: space.lg }}>
             <Button label="Fix my day" variant="light" onPress={() => router.push('/fix')} />

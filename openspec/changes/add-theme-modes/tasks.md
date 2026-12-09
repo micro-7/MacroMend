@@ -2,11 +2,11 @@
 
 ## 1. Foundations
 
-- [ ] 1.1 Install `expo-linear-gradient`, `expo-system-ui` and `@expo-google-fonts/plus-jakarta-sans` at Expo SDK 58 versions and remove `@expo-google-fonts/instrument-serif`; verify `npx expo-doctor` passes and `npx expo export --platform android` bundles
-- [ ] 1.2 Replace the single palette with `lightColors` and `darkColors` (same role names, including gradient and accent colours); verify the contrast test checks every text/background pair in both tables (4.5:1 text, 3:1 large headings and icons)
-- [ ] 1.3 Add `ThemeProvider`, `useTheme()` and `makeStyles()`; store `theme_mode` in settings (missing or unknown = system); follow the phone's scheme live; verify unit tests for light, dark, system following a scheme change, saving and reloading the choice, and an unknown stored value reading as system
-- [ ] 1.4 Load the theme before hiding the splash; set `userInterfaceStyle: "automatic"`, light and dark splash backgrounds, the system background via `expo-system-ui` and the status bar style per theme; verify `npx expo config --type public` shows the settings and a render test that the status bar style follows the theme
-- [ ] 1.5 Switch headings to Plus Jakarta Sans (only the weights used) and render `*emphasis*` words in the accent colour; verify the Title tests and the font-loading test are updated and pass
+- [x] 1.1 Install `expo-linear-gradient`, `expo-system-ui` and `@expo-google-fonts/plus-jakarta-sans` at Expo SDK 58 versions and remove `@expo-google-fonts/instrument-serif`; verify `npx expo-doctor` passes and `npx expo export --platform android` bundles
+- [x] 1.2 Replace the single palette with `lightColors` and `darkColors` (same role names, including gradient and accent colours); verify the contrast test checks every text/background pair in both tables (4.5:1 text, 3:1 large headings and icons)
+- [x] 1.3 Add `ThemeProvider`, `useTheme()` and `makeStyles()`; store `theme_mode` in settings (missing or unknown = system); follow the phone's scheme live; verify unit tests for light, dark, system following a scheme change, saving and reloading the choice, and an unknown stored value reading as system
+- [x] 1.4 Load the theme before hiding the splash; set `userInterfaceStyle: "automatic"`, light and dark splash backgrounds, the system background via `expo-system-ui` and the status bar style per theme; verify `npx expo config --type public` shows the settings and a render test that the status bar style follows the theme
+- [x] 1.5 Switch headings to Plus Jakarta Sans (only the weights used) and render `*emphasis*` words in the accent colour; verify the Title tests and the font-loading test are updated and pass
 
 ## 2. Shared components
 

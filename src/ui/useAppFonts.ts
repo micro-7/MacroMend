@@ -1,6 +1,6 @@
-// Each font is imported from its own folder: the package index would bundle every weight of Inter (about 5 MB).
-import { InstrumentSerif_400Regular } from '@expo-google-fonts/instrument-serif/400Regular';
-import { InstrumentSerif_400Regular_Italic } from '@expo-google-fonts/instrument-serif/400Regular_Italic';
+// Each font is imported from its own folder: a package index would bundle every weight (several MB).
+import { PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans/700Bold';
+import { PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans/800ExtraBold';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
@@ -14,8 +14,8 @@ export const FONT_TIMEOUT_MS = 3000;
 /** True when the fonts are ready, or when loading failed or took too long (the system font is used then). */
 export function useAppFonts(timeoutMs: number = FONT_TIMEOUT_MS): boolean {
   const [loaded, error] = useFonts({
-    InstrumentSerif_400Regular,
-    InstrumentSerif_400Regular_Italic,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,

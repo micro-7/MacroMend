@@ -19,7 +19,7 @@ describe('dark style everywhere', () => {
   });
 
   it('no file uses the old colour names', () => {
-    const offenders = FILES.filter((f) => /\bcolors\./.test(read(f)));
+    const offenders = FILES.filter((f) => /\bcolors\.(background|surface|primary)\b|palette\.coral/.test(read(f)));
     expect(offenders).toEqual([]);
   });
 

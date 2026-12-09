@@ -1,9 +1,10 @@
 import { Stack } from 'expo-router';
-import { darkHeader } from '@/ui/headerOptions';
+import { useHeaderOptions } from '@/ui/headerOptions';
 
 export default function ManageLayout() {
+  const header = useHeaderOptions();
   return (
-    <Stack screenOptions={{ headerShown: true, ...darkHeader }}>
+    <Stack screenOptions={{ headerShown: true, ...header }}>
       <Stack.Screen name="profile" options={{ title: 'Profile & targets' }} />
       <Stack.Screen name="slots" options={{ title: 'Meal slots' }} />
       <Stack.Screen name="staples" options={{ title: 'Usual foods' }} />

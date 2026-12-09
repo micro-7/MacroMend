@@ -12,3 +12,6 @@ jest.mock('react-native-reanimated', () => {
     withSpring: (value) => value,
   };
 });
+
+// Setting the system background colour needs native code; unit tests only need the call to succeed.
+jest.mock('expo-system-ui', () => ({ setBackgroundColorAsync: jest.fn(async () => true) }));
