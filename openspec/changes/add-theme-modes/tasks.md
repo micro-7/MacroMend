@@ -25,7 +25,7 @@
 ## 5. Test this phase
 
 - [x] 5.1 Run `npx tsc --noEmit`, `npm run lint`, `npm test` and `npx expo-doctor`; verify all pass
-- [ ] 5.2 Push to main and verify the GitHub Actions APK build succeeds and the APK size stays within about 1 MB of the previous build
+- [x] 5.2 Push to main and verify the GitHub Actions APK build succeeds and the APK size stays within about 1 MB of the previous build
 
 Manual checks on your Android phone (install the new APK over the old one; your data stays):
 1. Open the app with your phone in light mode: the splash and Today are light (mint background, white cards), status bar icons are dark, no dark flash.
